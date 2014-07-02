@@ -1,0 +1,19 @@
+Autarky comes with a templating engine interface with a single method: `render($name, $data)`, which will render the given template with the given data.
+
+Controllers come with a `view()` helper method that shortens the path to rendering a view. Simply do `return $this->view('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
+
+By default the framework comes with a Twig environment loading view files from your server's filesystem. Put a file called `hello.twig` in app/templates and you can do `render('hello.twig')`.
+
+## Twig functions
+
+Apart from what comes with Twig by default, a few Autarky-specific functions are added.
+
+`url('route.name', [params])` will return the URL to the given route with the given parameters.
+
+`asset('path/to/asset.css.js')` will return the URL to the asset relative to the public directory.
+
+`partial('MyPartialController:myMethod')` will resolve MyPartialController from the IoC container, call myMethod() and echo the returned value as a string.
+
+## Twig globals
+
+`flash` is a global variable, being an array of flash messages passed from a controller via the `flashMessages($messageOrMessages)` method. What this array contains is entirely up to the programmer.
