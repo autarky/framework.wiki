@@ -2,9 +2,13 @@ Autarky comes with a very simplistic router out of the box, based on top of [nik
 
 **Note:** As FastRoute is primarily a showcase of speedy router implementations and not necessarily a clean/solid router library, the routing part of the framework is the most likely to change in the future.
 
-Routes can be added in two ways - either programatically, preferably inside an `$app->config(function() { });` call:
+Routes can be added in two ways - either programatically, preferably inside an `$app->config` call to make sure that the routes are registered when the framework is fully booted:
 
-`$router->addRoute('GET', '/', 'Application\ExampleController:exampleAction', 'first.route');`
+```
+$app->config(function() {
+	$router->addRoute('GET', '/', 'Application\ExampleController:exampleAction', 'first.route');
+});
+```
 
 Or by adding them to the routes.php config file:
 
