@@ -1,8 +1,8 @@
-Autarky is a minimalist framework designed for the right mix of flexibility, speed of development and clean object oriented programming. Heavily inspired by Python's Flask, Autarky tries to find a sweet spot between microframeworks such as Silex or Slim, and the full-stack, rapid development Laravel 4.
+Autarky is a minimalist framework designed for the right mix of flexibility, speed of development and clean object oriented programming. Heavily inspired by Python's Flask, Autarky is a stripped down implementation of all the favourite things of my favourite frameworks - more micro than Silex, but with a lot of Laravel's rapid development, but without all the luggage and quirks that come with using a full-stack framework.
 
 Currently a work in progress - none of the class names, method names or naming conventions should be considered stable, so use at your own risk - but if you want to help shape a new framework, please put your ideas, thoughts and concerns in the github issues!
 
-Features include:
+Features and design ideas include:
 
 - No procedural code, everything can be wrapped in classes and callbacks
 - Automatic dependency injection via typehinting in constructor parameters
@@ -22,11 +22,15 @@ The framework does not come with a database layer, mail library, cache layer, au
 
 ### Creating a project
 
-This repository contains the framework's core classes and tests. To create a new project using Autarky, I suggest using [Composer](https://getcomposer.org/):
+This repository contains the framework's core classes and tests. To create a new project using Autarky, we need to use [Composer](https://getcomposer.org/):
 
 `composer create-project autarky/skeleton --prefer-dist /path/to/project`
 
-This will set up a minimalist project for you to build on top of. Keep in mind that during version 0.x a lot of breaking changes will happen.
+This will set up a minimalist project for you to build on top of. You can show the demo page in your browser by setting up PHP's built-in web server and open "localhost:8000" in your favourite browser:
+
+`php -S localhost:8000 -t /path/to/project/public`
+
+Keep in mind that during version 0.x a lot of breaking changes may happen in minor version incrementations.
 
 
 ## Contact
