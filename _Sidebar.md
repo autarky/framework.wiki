@@ -1,4 +1,4 @@
-[Home](Home)
+**[Home](Home)**
 
 1. [Installation](Installation)
 2. [Configuration](Configuration)
