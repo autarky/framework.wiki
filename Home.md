@@ -13,6 +13,7 @@ Features include:
 - Utilizes [Symfony's HttpFoundation](http://symfony.com/doc/current/components/http_foundation/introduction.html) for easy handling of responses and requests as well as the [session](http://symfony.com/doc/current/components/http_foundation/sessions.html)
 - Comes with an implementation of nikic's [FastRoute](https://github.com/nikic/FastRoute), a [very performant router](http://nikic.github.io/2014/02/18/Fast-request-routing-using-regular-expressions.html)
 - Comes with [Twig](http://twig.sensiolabs.org/), the most robust, extensible templating engine available in PHP
+- Comes with [Symfony's event dispatcher](http://symfony.com/doc/current/components/event_dispatcher/introduction.html)
 - Application-level middleware using [StackPHP](http://stackphp.com/)
 - Testable - implementing HttpKernelInterface means we can utilize Symfony's BrowserKit and [DomCrawler](http://symfony.com/doc/current/components/dom_crawler.html) components, which makes system-level/functional testing a breeze. [Check out an example.](https://github.com/autarky/skeleton/blob/master/tests/ExampleTest.php)
 
