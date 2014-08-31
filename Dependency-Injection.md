@@ -18,23 +18,6 @@ Controllers in Autarky are always resolved from the IoC container, which means t
 
 You can bind classes and objects onto the IoC container via service providers or in app/start.php. Check out the ContainerInterface API documentation for details on how the different methods work and what they do.
 
-## Aware-interfaces
-
-To inject dependencies that aren't always mandatory, you can either make the type-hinted constructor argument optional, but this can often clutter up your constructor signature. As an alternative, you can create interfaces that indicate that a class is aware of another class.
-
-Autarky comes with a couple of these out of the box: `Autarky\Container\ContainerAwareInterface` and `Autarky\Events\EventDispatcherAwareInterface`. Any classes implementing these interfaces will have the IoC container and the event dispatcher injected into them, respectively.
-
-You can create your own interface:
-
-    interface MyClassAwareInterface {
-    	public function setMyClass(MyClass $class);
-    }
-
-And register it with the IoC container as such:
-
-	$container->share('MyClass', function() { return new MyClass; });
-	$container->aware('MyClassAwareInterface', 'setMyClass', 'MyClass');
-
 ## Disadvantages and gotchas
 
 While automatic dependency injection is pretty darn great, there are a few drawbacks compared to manual configuration of services.
