@@ -17,3 +17,23 @@ Apart from what comes with Twig by default, a few Autarky-specific functions are
 ## Twig globals
 
 `flash` is a global variable, being an array of flash messages passed from a controller via the `flashMessages($messageOrMessages)` method. What this array contains is entirely up to the programmer.
+
+## Events
+
+You can listen for events and modify template data at run-time.
+
+```php
+$manager = $app->resolve('Autarky\Templating\TemplateManager');
+$manager->creating('path/to/template.twig', 'MyListener:create');
+$manager->rendering('path/to/template.twig', 'MyListener:render');
+
+class MyClass {
+    public function create(Autarky\Templating\Event\CreatingTemplateEvent $event) {
+        $context = $event->getTemplate()->getContext();
+        $context->foo = 'bar'; // The variable `foo` is now 'bar' in the twig template
+    }
+    public function create(Autarky\Templating\Event\RenderingTemplateEvent $event) {}
+}
+```
+
+The type-hinting for the events are optional. You can also get the context by doing `$event->getContext()`.
