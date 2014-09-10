@@ -33,10 +33,10 @@ $manager->rendering('path/to/template.twig', 'MyListener:render');
 class MyClass {
     public function create(CreatingTemplateEvent $event) {
         $context = $event->getTemplate()->getContext();
-        $context->foo = 'bar'; // The variable `foo` is now 'bar' in the twig template
+        $context->foo = 'bar';
     }
     public function create(RenderingTemplateEvent $event) {}
 }
 ```
 
-The type-hinting for the events are optional. You can also get the context by doing `$event->getContext()`.
+The type-hinting for the events are optional. You can also get the context by doing `$event->getContext()`. After setting `$context->foo = 'bar'`, the variable `foo` is now available in the Twig template.
