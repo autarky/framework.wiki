@@ -23,16 +23,19 @@ Apart from what comes with Twig by default, a few Autarky-specific functions are
 You can listen for events and modify template data at run-time.
 
 ```php
+use Autarky\Templating\Event\CreatingTemplateEvent;
+use Autarky\Templating\Event\RenderingTemplateEvent;
+
 $manager = $app->resolve('Autarky\Templating\TemplateManager');
 $manager->creating('path/to/template.twig', 'MyListener:create');
 $manager->rendering('path/to/template.twig', 'MyListener:render');
 
 class MyClass {
-    public function create(Autarky\Templating\Event\CreatingTemplateEvent $event) {
+    public function create(CreatingTemplateEvent $event) {
         $context = $event->getTemplate()->getContext();
         $context->foo = 'bar'; // The variable `foo` is now 'bar' in the twig template
     }
-    public function create(Autarky\Templating\Event\RenderingTemplateEvent $event) {}
+    public function create(RenderingTemplateEvent $event) {}
 }
 ```
 
