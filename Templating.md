@@ -35,7 +35,7 @@ class MyClass {
         $context = $event->getTemplate()->getContext();
         $context->foo = 'bar';
     }
-    public function create(RenderingTemplateEvent $event) {}
+    public function render(RenderingTemplateEvent $event) {}
 }
 ```
 
