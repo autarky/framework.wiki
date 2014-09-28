@@ -1,6 +1,6 @@
 Autarky comes with a templating engine interface with a single method: `render($name, $data)`, which will render the given template with the given data.
 
-Controllers come with a `view()` helper method that shortens the path to rendering a view. Simply do `return $this->view('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
+Controllers come with a `render()` helper method that shortens the path to rendering a view. Simply do `return $this->render('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
 
 By default the framework comes with a Twig environment loading view files from your server's filesystem. Put a file called `hello.twig` in app/templates and you can do `render('hello.twig')`.
 
