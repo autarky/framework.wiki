@@ -13,3 +13,11 @@ If your command has dependencies that should be resolved from the container, you
 	$console->add($command);
 
 If you want your commands to lazily resolve dependencies for performance reasons, it's best to pass the `$container` instance to the command and then call `$container->resolve()` inside the command's `fire()` method.
+
+Service providers can configure the console application via their `bootConsole(ConsoleApplication $app)` method:
+
+	use Symfony\Component\Console\Application as ConsoleApplication;
+	public function bootConsole(ConsoleApplication $app)
+	{
+		// ...
+	}
