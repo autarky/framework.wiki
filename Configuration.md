@@ -6,4 +6,4 @@ All the files located directly in app/config are always loaded first. Then, if a
 
 If you're using any packages that have service providers that add their own config files via `$config->addNamespace('my-namespace', $path)`, you can override this package's config files by putting files into `app/config/my-namespace` or `app/config/{ENVIRONMENT}/my-namespace`.
 
-Out of the box, Autarky supports PHP array-based config files, but this can be replaced with anything you want.
+Out of the box, Autarky supports PHP array-based config files as well as YML/YAML files. You can have PHP and YML files in the same directory and they will both load fine.

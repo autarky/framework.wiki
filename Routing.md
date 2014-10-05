@@ -20,6 +20,6 @@ Or by adding them to the routes.php config file:
 	],
 ```
 
-The method you map the route to in your controller should accept the route parameters as method arguments.
+The method you map the route to in your controller should accept the route parameters as method arguments. Keep in mind that the route parameter names *have* to match exactly - `{foo}` means the controller method must take a `$foo` argument.
 
-In addition, your controller methods can type-hint the first argument to the `Symfony\Component\HttpFoundation\Request` class - this will shift all the route parameters and pass the request object as the first argument instead. This can be useful if you need to access the request headers, query strings or something else.
+In addition to route paramters, your controller methods can type-hint any argument to the `Symfony\Component\HttpFoundation\Request` class to receive the request instance. This can be useful if you need to access the request headers, query strings or something else.

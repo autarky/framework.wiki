@@ -1,5 +1,9 @@
 Autarky is a minimalist framework designed for the right mix of flexibility, speed of development and clean object oriented programming. Heavily inspired by Python's Flask, Autarky is a stripped down implementation of all the favourite things of my favourite frameworks - more micro than Silex, but with a lot of Laravel's rapid development, but without all the luggage and quirks that come with using a full-stack framework.
 
+The main goal of the framework is to provide a thin, unopiniated routing and dependency injection layer that wraps around Symfony's HttpFoundation component. Anything that goes on beyond the routing is entirely up to the programmer - you simply map URLs to classes and methods, the configurable dependency injecting container resolves these classes and calls the methods, and the result is turned into a HTTP response.
+
+The framework does not come with a database layer, mail library, cache layer, authentication service, queue services, translation service and so on - the implementation of these is entirely left up to you. Feel free to pick whichever libraries you like, write a serviceprovider for them and share them with the world.
+
 Currently a work in progress - none of the class names, method names or naming conventions should be considered stable, so use at your own risk - but if you want to help shape a new framework, please put your ideas, thoughts and concerns in the github issues!
 
 Features and design ideas include:
@@ -17,14 +21,11 @@ Features and design ideas include:
 - Application-level middleware using [StackPHP](http://stackphp.com/)
 - Testable - implementing HttpKernelInterface means we can utilize Symfony's BrowserKit and [DomCrawler](http://symfony.com/doc/current/components/dom_crawler.html) components, which makes system-level/functional testing a breeze. [Check out an example.](https://github.com/autarky/skeleton/blob/master/tests/ExampleTest.php)
 
-The framework does not come with a database layer, mail library, cache layer, authentication service, queue services, translation service and so on. Feel free to pick whichever of these you like, write a serviceprovider for them and share them with the world.
-
-
 ### Creating a project
 
 This repository contains the framework's core classes and tests. To create a new project using Autarky, we need to use [Composer](https://getcomposer.org/):
 
-`composer create-project autarky/skeleton --prefer-dist /path/to/project`
+`composer create-project autarky/skeleton -s dev --prefer-dist /path/to/project`
 
 This will set up a minimalist project for you to build on top of. You can show the demo page in your browser by setting up PHP's built-in web server and open "localhost:8000" in your favourite browser:
 

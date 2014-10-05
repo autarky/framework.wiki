@@ -6,7 +6,7 @@
 
 Using either a local or global installation of composer:
 
-`composer create-project autarky/skeleton --prefer-dist /path/to/project`
+`composer create-project autarky/skeleton -s dev --prefer-dist /path/to/project`
 
 This will set up a sample project for you and install all dependencies. If you configure your webserver to have a docroot of the public directory, or fire up the PHP internal webserver:
 

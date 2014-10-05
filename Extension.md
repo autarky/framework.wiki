@@ -6,15 +6,19 @@ As an example, let's say you want to use Eloquent in your application. The recom
 
 An official example on how to implement it can be found here: https://github.com/illuminate/database#usage-instructions
 
-All we need to do is wrap it in a share() call inside the service provider's register() method, like this:
+All we need to do is bind the manager class as a shared instance onto the container inside the service provider's register() method, like this:
 
 	use Illuminate\Database\Capsule\Manager;
 	
-	$this->app->share('Illuminate\Database\Capsule\Manager', function() {
+	$container = $this->app->getContainer();
+
+	$container->define('Illuminate\Database\Capsule\Manager', function() {
 		$capsule = new Capsule;
 		$capsule->addConnection([...]);
 		return $capsule;
 	});
+
+	$container->share('Illuminate\Database\Capsule\Manager');
 
 If we want Eloquent to be available we also need to run a special method. We do this by adding a config() callback:
 
@@ -25,4 +29,6 @@ If we want Eloquent to be available we also need to run a special method. We do 
 
 ## Replacing functionality
 
-You might also want to replace core components of the framework. Most of them are registered by service providers, so you can simply remove the service provider from your app/config/app.php and replace it with your own. Just make sure you implement the interface of the service you are replacing - for example, if you want to use a different templating engine, it or your wrapper needs to implement `Autarky\Templating\TemplatingEngineInterface`.
+You might also want to replace core components of the framework. Most of them are registered by service providers, so you can simply remove the service provider from your app/config/app.php and replace it with your own.
+
+In some cases, the core classes implement an interface in order to decouple with other parts of the framework. If the class you want to replace implements an interface, you too should implement this interface and alias your class as the default implementation of this interface in the container.

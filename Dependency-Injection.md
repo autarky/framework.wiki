@@ -16,14 +16,30 @@ Controllers in Autarky are always resolved from the IoC container, which means t
 		}
 	}
 
-You can bind classes and objects onto the IoC container via service providers or in app/start.php. Check out the ContainerInterface API documentation for details on how the different methods work and what they do.
+## Configuring dependency injection
 
-## Disadvantages and gotchas
+The above example will work fine if MyDependency has no dependencies, or all its dependencies can be automatically resolved without configuration. However, if your constructors type-hint an interface, abstract class or non-class parameter, you will need to configure the IoC container.
 
-While automatic dependency injection is pretty darn great, there are a few drawbacks compared to manual configuration of services.
+The most common configuration is to define a factory for a class, so that each time a specific class is asked for via the container, that factory is called. This is done via the `define()` method.
 
-The most apparent and hair-tearing one is that if you have a class that have no dependencies, or dependencies that are all instantiable classes, they will be instantiated when you request it whether you've bound it to the IoC container or not.
+	$container->define('MyNamespace\MyClass', function($container) {
+		return new MyClass(/* ... */);
+	});
+	$container->define('MyNamespace\MyClass', 'MyClassFactory:makeMyClass');
 
-Usually this is what you want. You may have a repository where something is injected, and you want stateless repositories so you want a new instance to be made every time, so all is fine.
+If you have a class that you want to act like a singleton, in that it will only be constructed once and the same instance will be re-used across your entire application, use the `share($class)` method. This can be used with or without a factory as shown above.
 
-The problem arises when you have a class that you want to be shared across your application, but you've forgotten to bind it or you made a spelling error in the `bind()` call, typoing the class's name. In this case, the class will be injected into all of your classes just fine, but it'll be a new instance each time. Be aware of this as you write applications.
+	$container->share('MyNamespace\MySingleton');
+
+Sometimes you want to type-hint against an interface in your constructor parameters and let the container decide which implementation to use. This is done via the `alias($original, $alias)` method. This method can be used to swap different implementations as well, it does not need to be restricted to interfaces or abstract classes.
+
+	$container->alias('MyNamespace\MyImplementation', 'MyNamespace\MyInterface');
+
+The most useful one is `$container->params($class, array $params)`, which let you configure what classes/variables are passed to a specific class's constructor method.
+
+	$container->params('MyNamespace\MySpecificClass', [
+		'MyNamespace\MyInterface' => 'MyNamespace\OtherImplementation',
+		'$nonClassArgument' => 'foobar',
+	]);
+
+More features can be found by reading the ContainerInterface in the source files.
