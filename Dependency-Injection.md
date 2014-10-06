@@ -16,6 +16,56 @@ Controllers in Autarky are always resolved from the IoC container, which means t
 		}
 	}
 
+## The `new` keyword
+
+The `new` keyword is the enemy of dependency injection and you should almost never use it for anything other than simple data objects (entities, Symfony HTTP response/cookie/etc objects, exceptions...).
+
+Any time you use the `new` keyword to instantiate another class, keep in mind that you're making the part of your code where `new` is called entirely untestable, you're making it hard to replace/mock/stub the class you're instantiating, and you're preventing the class you're instantiating from having its dependencies auto-resolved.
+
+You're also making it near impossible to have shared instances of a class in your application - for example, you don't want to open more than 1 database connection, so you'd like to have a shared PDO instance between all your application classes, but without dependency injection you will have to do `new PDO` in several places, or rely on nasty global/static variables.
+
+Consider the following example:
+
+	class MyService
+	{
+		public function __construct()
+		{
+			$this->pdo = new PDO('some dsn');
+			$this->validator = new MyValidator();
+		}
+	}
+
+	class MyController extends Controller
+	{
+		public function __construct()
+		{
+			$this->service = new MyService();
+		}
+		public function someAction()
+		{
+			// do things with $this->service
+		}
+	}
+
+This can easily be rewritten to use dependency injection, with the added bonus of being unit testable:
+
+	class MyService
+	{
+		public function __construct(PDO $pdo, MyValidator $validator)
+		{
+			$this->pdo = $pdo;
+			$this->validator = $validator;
+		}
+	}
+
+	class MyController extends Controller
+	{
+		public function __construct(MyService $service)
+		{
+			$this->service = $service;
+		}
+	}
+
 ## Configuring dependency injection
 
 The above example will work fine if MyDependency has no dependencies, or all its dependencies can be automatically resolved without configuration. However, if your constructors type-hint an interface, abstract class or non-class parameter, you will need to configure the IoC container.
