@@ -1,10 +1,16 @@
-Dependency injection is one of the core values of the framework. Laravel 4 set the bar with its auto-dependency injection on most classes, and Autarky follows the same ideas.
+Dependency injection is one of the core values of the framework. It is one of the main tools in languages such as PHP to write pure, clean OOP, and in combination with auto-injection via reflection on typehinted dependencies, allows for rapid development with little need for configuration.
 
-If you have a main class that has a dependency that is another class, if you type-hint against the dependency class in the main class's constructor, the dependency will automatically be resolved when you ask the IoC container to provide an instance of the main class.
+## The container
+
+At the core of any dependency injection system lies some sort of a container. These can have many names - IoC container, service container, service locator - which one of these the Autarky one is we'll leave to the pedants to find out, we'll simply call it "the container".
+
+The container is an intelligent class capable of figuring out how to construct or locate dependencies to any class you may have in your application.
+
+If you have a main class that has a dependency that is another class, if you type-hint against the dependency class in the main class's constructor, the dependency will automatically be resolved when you ask the container to provide an instance of the main class.
 
 This resolving works recursively, so you can have deep hierarchies of cascading classes, and by using shared instances you can have the same instance of a particular class shared across the entire application.
 
-Controllers in Autarky are always resolved from the IoC container, which means that you can define a top-level service or facade as a dependency in your controller, and it will be automatically resolved along with all *its* dependencies. The same applies for route filter classes, event listeners and more.
+As a basic example of how you can use the container's powers to your advantage: Controllers (classes mapped to routes) in Autarky are always resolved from the container, which means that any type-hinted argument in the controller's constructor will be automatically resolved. If the dependency has dependencies, the same process is repeated for those.
 
 	class MyController extends Controller
 	{
@@ -15,6 +21,12 @@ Controllers in Autarky are always resolved from the IoC container, which means t
 			$this->dep = $dep;
 		}
 	}
+
+This functionality is not just limited to controllers. Almost any time you pass the name of a class as a string to something inside the framework, it will be resolved from the container. This includes, but is not limited to:
+
+- Controllers
+- Filters and responders
+- Event listeners
 
 ## The `new` keyword
 
