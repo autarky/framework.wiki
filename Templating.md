@@ -2,21 +2,21 @@ Autarky comes with a templating engine interface with a single method: `render($
 
 Controllers come with a `render()` helper method that shortens the path to rendering a view. Simply do `return $this->render('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
 
-By default the framework comes with a Twig environment loading view files from your server's filesystem. Put a file called `hello.twig` in app/templates and you can do `render('hello.twig')`.
+By default the framework comes with a Twig environment loading view files from your server's filesystem. Put a file called `hello.twig` in app/templates and you can do `$this->render('hello.twig')`. The path to the template is relative to the templates directory.
 
 ## Twig functions
 
-Apart from what comes with Twig by default, a few Autarky-specific functions are added.
+In addition to Twig's built-in functionality', a few Autarky-specific functions are added.
 
-`url('route.name', [params])` will return the URL to the given route with the given parameters.
+`url('route.name', [param1, param2, ...])` will return the URL to the given route with the given parameters.
 
 `asset('path/to/asset.css.js')` will return the URL to the asset relative to the public directory.
 
-`partial('MyPartialController:myMethod')` will resolve MyPartialController from the IoC container, call myMethod() and echo the returned value as a string.
+`partial(['MyPartialController', 'myMethod'])` will resolve MyPartialController from the container, call myMethod() and echo the returned value as a string.
 
 ## Twig globals
 
-`flash` is a global variable, being an array of flash messages passed from a controller via the `flashMessages($messageOrMessages)` method. What this array contains is entirely up to the programmer.
+`flash` is a global variable, being an array of flash messages passed from a controller via the `$this->flashMessages($messageOrMessages)` method. What this array contains is entirely up to the user of the framework - it can be simple strings or simple data objects, depending on what you need/want.
 
 ## Events
 
@@ -30,8 +30,10 @@ $manager = $app->resolve('Autarky\Templating\TemplateManager');
 $manager->creating('path/to/template.twig', 'MyListener:create');
 $manager->rendering('path/to/template.twig', 'MyListener:render');
 
-class MyClass {
-    public function create(CreatingTemplateEvent $event) {
+class MyClass
+{
+    public function create(CreatingTemplateEvent $event)
+    {
         $context = $event->getTemplate()->getContext();
         $context->foo = 'bar';
     }
