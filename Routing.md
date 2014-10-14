@@ -76,4 +76,11 @@ $router->onAfter('after_name', function($event) {
 });
 ```
 
+There are also **global** before/after listeners, which don't need a name and are run on every route.
+
+```php
+$router->globalOnBefore(function($event) {});
+$router->globalOnAfter(function($event) {});
+```
+
 The "match" event is the least useful one - it is fired when a route is matched with an URL and can be used for manipulation of the route object if you really know what you're doing.
