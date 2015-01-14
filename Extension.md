@@ -8,24 +8,28 @@ An official example on how to implement it can be found here: https://github.com
 
 All we need to do is bind the manager class as a shared instance onto the container inside the service provider's register() method, like this:
 
-	use Illuminate\Database\Capsule\Manager;
-	
-	$container = $this->app->getContainer();
+```php
+use Illuminate\Database\Capsule\Manager;
 
-	$container->define('Illuminate\Database\Capsule\Manager', function() {
-		$capsule = new Capsule;
-		$capsule->addConnection([...]);
-		return $capsule;
-	});
+$container = $this->app->getContainer();
 
-	$container->share('Illuminate\Database\Capsule\Manager');
+$container->define('Illuminate\Database\Capsule\Manager', function() {
+	$capsule = new Capsule;
+	$capsule->addConnection([...]);
+	return $capsule;
+});
+
+$container->share('Illuminate\Database\Capsule\Manager');
+```
 
 If we want Eloquent to be available we also need to run a special method. We do this by adding a config() callback:
 
-	$this->app->config(function($app) {
-		$this->app->resolve('Illuminate\Database\Capsule\Manager')
-			->bootEloquent();
-	});
+```php
+$this->app->config(function($app) {
+	$this->app->resolve('Illuminate\Database\Capsule\Manager')
+		->bootEloquent();
+});
+```
 
 ## Replacing functionality
 

@@ -1,6 +1,8 @@
-Autarky comes with a templating engine interface with a single method: `render($name, $data)`, which will render the given template with the given data.
+Autarky comes with an integrated implementation of Twig, the most mature and fully-featured PHP templating library at the moment.
 
-Controllers come with a `render()` helper method that shortens the path to rendering a view. Simply do `return $this->render('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
+The templating engine can be accessed via the class Autarky\Templating\TemplatingEngine, but the easiest way is to use the `render($template, array $data)` method which comes with the base controller clase.
+
+Simply do `return $this->render('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
 
 By default the framework comes with a Twig environment loading view files from your server's filesystem. Put a file called `hello.twig` in app/templates and you can do `$this->render('hello.twig')`. The path to the template is relative to the templates directory.
 
@@ -26,9 +28,9 @@ You can listen for events and modify template data at run-time.
 use Autarky\Templating\Event\CreatingTemplateEvent;
 use Autarky\Templating\Event\RenderingTemplateEvent;
 
-$manager = $app->resolve('Autarky\Templating\TemplateManager');
-$manager->creating('path/to/template.twig', 'MyListener:create');
-$manager->rendering('path/to/template.twig', 'MyListener:render');
+$manager = $app->resolve('Autarky\Templating\TemplatingEngine');
+$manager->creating('path/to/template.twig', ['MyListener' ,'create']);
+$manager->rendering('path/to/template.twig', ['MyListener' ,'render']);
 
 class MyClass
 {
@@ -41,4 +43,4 @@ class MyClass
 }
 ```
 
-The type-hinting for the events are optional. You can also get the context by doing `$event->getContext()`. After setting `$context->foo = 'bar'`, the variable `foo` is now available in the Twig template.
+The type-hinting for the events is optional. You can also get the context by doing `$event->getContext()`. After setting `$context->foo = 'bar'`, the variable `foo` is now available in the Twig template.

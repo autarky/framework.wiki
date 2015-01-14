@@ -2,12 +2,10 @@ Autarky comes with a very simplistic router out of the box, based on top of [nik
 
 **Note:** As FastRoute is primarily a showcase of speedy router implementations and not necessarily a clean/solid router library, the routing part of the framework is the most likely to change in the future.
 
-Routes can be added in two ways - either programatically, preferably inside an `$app->config` call to make sure that the routes are registered when the framework is fully booted:
+Routes can be added in two ways - either programatically somewhere that won't be invoked until the application is booted (like a configurator class, or a config callback):
 
 ```php
-$app->config(function() {
-	$router->addRoute('GET', '/', 'Application\ExampleController:exampleAction', 'first.route');
-});
+$router->addRoute('GET', '/', ['MyController', 'exampleAction'], 'first.route');
 ```
 
 Or by adding them to the routes.yml config file:
@@ -16,10 +14,14 @@ Or by adding them to the routes.yml config file:
 second.route:
 	method:  'GET'
 	path:    '/bar/{v1}'
-	handler: ['Application\ExampleController', 'otherAction']
+	handler: ['MyController', 'otherAction']
 ```
 
-The method you map the route to in your controller should accept the route parameters as method arguments. Keep in mind that the route parameter names *have* to match exactly - `{foo}` means the controller method must take a `$foo` argument.
+The method you map the route to in your controller should accept the route parameters as arguments.
+
+Keep in mind that the route parameter names *have* to match exactly - `{foo}` means the controller method must take a `$foo` argument.
+
+This is not true the other way around - your controller method can take an argument that isn't a route parameter, as long as the argument has a default value.
 
 In addition to route paramters, your controller methods can type-hint any argument to the `Symfony\Component\HttpFoundation\Request` class to receive the request instance. This can be useful if you need to access the request headers, query strings or something else.
 
