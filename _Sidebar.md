@@ -5,5 +5,6 @@
 3. [Routing](Routing)
 4. [Dependency Injection](Dependency-Injection)
 5. [Templating](Templating)
-6. [Console](Console)
-7. [Extension](Extension)
+6. [Error Handling](Error-Handling)
+7. [Console](Console)
+8. [Extension](Extension)
