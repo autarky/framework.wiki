@@ -1,6 +1,8 @@
 Autarky comes with an integrated implementation of Twig, the most mature and fully-featured PHP templating library at the moment.
 
-The templating engine can be accessed via the class Autarky\Templating\TemplatingEngine, but the easiest way is to use the `render($template, array $data)` method which comes with the base controller clase.
+> Twig integration is a separate package. `composer require autarky/twig-templating` if you don't already have it installed.
+
+The templating engine can be accessed via the class Autarky\TwigTemplating\TemplatingEngine, but the easiest way is to use the `render($template, array $data)` method which comes with the base controller clase.
 
 Simply do `return $this->render('path/to/view.twig', [..])` from a controller, and the view's contents will be rendered and put into a HTTP response with status code 200.
 
@@ -25,10 +27,10 @@ In addition to Twig's built-in functionality', a few Autarky-specific functions 
 You can listen for events and modify template data at run-time.
 
 ```php
-use Autarky\Templating\Event\CreatingTemplateEvent;
-use Autarky\Templating\Event\RenderingTemplateEvent;
+use Autarky\TwigTemplating\Event\CreatingTemplateEvent;
+use Autarky\TwigTemplating\Event\RenderingTemplateEvent;
 
-$manager = $app->resolve('Autarky\Templating\TemplatingEngine');
+$manager = $app->resolve('Autarky\TwigTemplating\TemplatingEngine');
 $manager->creating('path/to/template.twig', ['MyListener' ,'create']);
 $manager->rendering('path/to/template.twig', ['MyListener' ,'render']);
 

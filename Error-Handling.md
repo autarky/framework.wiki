@@ -10,34 +10,8 @@ If nothing is returned from any handlers, the grey default Symfony "Whoops, some
 
 ## Adding error handlers
 
-To add error handlers, you need to add a service provider or configurator, get the error handler manager object and add the handler programmatically. The skeleton project since version 0.7 includes an ErrorHandlingConfigurator class which you can use to add various handlers. The error handler manager is injected via type-hinting in the constructor, and then in the `configure()` method, the error handler is added:
+The easiest and recommended way to add error handlers is via the `app/config` file. Each handler added here will be called in the order they are listed. The first one to return true from `$handler->handles($exception)` and return a a non-null value from `$handler->handle($exception)` will be the value returned to the end user.
 
-	$this->errorHandlerManager->appendHandler(function(Exception $exception) {
-		$this->logger->error($exception);
-	});
+If the handler either doesn't handle the specific type of exception or returns null from `handle()`, the next handler in the stack will be called. If none of the handlers return a non-null value, the default error handler will be invoked.
 
-In this case, a simple callable is the handler. The type-hint of the callable (in this case, Exception) lets the manager know which types of exception the handler will manage. If the exception being thrown doesn't match the type-hint of the callable, the handler will not be invoked.
-
-You don't need to pass a closure, you can also pass names of raw functions, callable arrays like `[object $object, string $method]`, and if you pass an array of `[string $className, srtring $method]`, the class will be resolved from the IOC container. Example:
-
-	$this->errorHandlerManager->appendHandler(
-		['MyApplication\ErrorLogger', 'logException']
-	);
-
-At any point in the handler callable, simply return null and the next handler will be invoked.
-
-The two methods available on the error handler manager are `appendHandler` and `prependHandler`, which puts the handler passed at the end or start of the doubly linked list, respectively.
-
-Handlers added to the start are usually ones that don't return a response to the end user. Some examples of error handlers that you may want to add to the start are handlers that log information about the error, or handlers that send alerts about critical errors.
-
-Handlers added to the end of the list are ones that should return the "an error has occured" page to the end user.
-
-In some cases this doesn't hold true. For example, you may not want to log or mail errors related to common causes such as "not found" errors, but simply display a "not found" page to the end user. In this case, you'd put the "not found"-handler at the start of the list.
-
-The order in which you add handlers is also important. Check out this example:
-
-	$this->errorHandlerManager->prependHandler($a);
-	$this->errorHandlerManager->prependHandler($b);
-	$this->errorHandlerManager->prependHandler($c);
-
-Here, we prepend three handlers. The order in which they're invoked is `$c`, then `$b`, then `$a`. If we used `appendHandler` instead of `prependHandler`, the order would be switched.
+You can easily create your own error handlers - just implement the `Autarky\Errors\ErrorHandlerInterface` and add the class name to the `error_handlers` config array and you're set.

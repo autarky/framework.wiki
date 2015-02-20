@@ -9,17 +9,14 @@ Currently a work in progress - none of the class names, method names or naming c
 Features and design ideas include:
 
 - No procedural code, everything can be wrapped in classes and callbacks
-- Automatic dependency injection via typehinting in constructor parameters
-- Interfaces for the router, templating engine, IoC container and config loader means you can easily swap out the default implementations with your own
-- Service providers - easily add your own classes to the IoC container and configure the application in a modular fashion - makes for great package development
-- Namespaced resources - shared namespace system between templates, config files and more to make it easy to split your application up or write re-usable packages
+- Intelligent service/dependency injection container - automatic dependency injection via typehinting in constructor parameters, powerful factory definitions
 - Utilizes [Composer](https://getcomposer.org/) for package management and autoloading
-- Utilizes [Symfony's HttpFoundation](http://symfony.com/doc/current/components/http_foundation/introduction.html) for easy handling of responses and requests as well as the [session](http://symfony.com/doc/current/components/http_foundation/sessions.html)
+- Utilizes [Symfony's HttpFoundation](http://symfony.com/doc/current/components/http_foundation/introduction.html) for easy handling of responses and requests as well as [session management](http://symfony.com/doc/current/components/http_foundation/sessions.html)
 - Comes with an implementation of nikic's [FastRoute](https://github.com/nikic/FastRoute), a [very performant router](http://nikic.github.io/2014/02/18/Fast-request-routing-using-regular-expressions.html)
-- Comes with [Twig](http://twig.sensiolabs.org/), the most robust and mature templating engine available in PHP
-- Comes with [Symfony's event dispatcher](http://symfony.com/doc/current/components/event_dispatcher/introduction.html)
 - Application-level middleware using [StackPHP](http://stackphp.com/)
-- Easily testable - implementing HttpKernelInterface means we can utilize Symfony's BrowserKit and [DomCrawler](http://symfony.com/doc/current/components/dom_crawler.html) components, which makes system-level/functional testing a breeze. [Check out an example.](https://github.com/autarky/skeleton/blob/master/tests/ExampleTest.php)
+- Seamless integration with [Twig](http://twig.sensiolabs.org/), the most robust and mature templating engine available in PHP
+- Connection manager for management and lazy instantiation of PDO objects
+- Easily testable - implementing HttpKernelInterface means you can utilize Symfony's BrowserKit and [DomCrawler](http://symfony.com/doc/current/components/dom_crawler.html) components, which makes system-level/functional testing a breeze. [Check out an example.](https://github.com/autarky/skeleton/blob/master/tests/ExampleTest.php)
 
 ### Creating a project
 
@@ -29,14 +26,16 @@ This repository contains the framework's core classes and tests. To create a new
 
 This will set up a minimalist project for you to build on top of. You can show the demo page in your browser by setting up PHP's built-in web server and open "localhost:8000" in your favourite browser:
 
-`php -S localhost:8000 -t /path/to/project/public`
+`php -S localhost:8000 -t /path/to/project/web`
 
-Keep in mind that during version 0.x a lot of breaking changes may happen in minor version incrementations.
+Keep in mind that during version 0.x a lot of breaking changes may happen in minor version incrementations. The [releases](https://github.com/autarky/framework/releases) page will contain upgrade instructions and changes.
 
 
 ## Contact
 
 Open an issue on GitHub if you have any problems or suggestions.
+
+Contact [Andreas Lutro](https://github.com/anlutro) personally for potential security issues.
 
 
 ## License
